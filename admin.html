@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="StockFlow Admin Studio for product and category management." />
+    <title>StockFlow Admin Studio</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-page="admin">
+    <div class="admin-shell">
+      <aside class="admin-sidebar">
+        <a class="back-link" href="./index.html">Back to Store</a>
+        <p class="kicker">Admin Studio</p>
+        <h1>Catalog Control</h1>
+        <p class="sidebar-copy">
+          Manage products, create new categories, update two product images, and keep online data synchronized.
+        </p>
+        <div class="admin-nav-buttons">
+          <button id="admin-products-nav" class="secondary-button full-width" type="button">Products</button>
+          <button id="admin-orders-nav" class="secondary-button full-width" type="button">Orders</button>
+        </div>
+        <label class="toggle-switch" style="margin-top:8px;" aria-label="Toggle theme">
+          <input id="admin-theme-toggle" class="checkbox" type="checkbox" />
+          <span class="slider"></span>
+          <span class="switch-label"></span>
+        </label>
+        <button id="admin-logout-button" class="secondary-button full-width" type="button">Lock Admin</button>
+      </aside>
+
+      <main class="admin-main">
+        <section id="admin-lock-screen" class="admin-lock-screen">
+          <article class="lock-card">
+            <p class="kicker">Restricted Access</p>
+            <h2>Enter admin password</h2>
+            <form id="admin-password-form" class="stack-form">
+              <label class="field">
+                <span>Password</span>
+                <input id="admin-password-input" type="password" autocomplete="current-password" required />
+              </label>
+              <button class="primary-button" type="submit">Open Admin Studio</button>
+            </form>
+            <p id="admin-lock-message" class="helper-text"></p>
+          </article>
+        </section>
+
+        <div id="admin-workspace" class="admin-workspace hidden">
+          <header class="admin-header-card">
+            <div>
+              <p class="kicker">Separate Admin Panel</p>
+              <h2 id="admin-section-title">Products and categories</h2>
+            </div>
+            <div class="admin-badges">
+              <span id="admin-backend-status" class="soft-chip">Connecting</span>
+              <span id="admin-product-count" class="accent-chip">0 products</span>
+            </div>
+          </header>
+
+          <section id="admin-products-panel" class="admin-section-panel">
+            <section class="admin-grid">
+              <section class="panel-card">
+                <div class="panel-header">
+                  <div>
+                    <p class="kicker">Category manager</p>
+                    <h3>Create product categories</h3>
+                  </div>
+                </div>
+                <form id="category-form" class="inline-form">
+                  <label class="field grow-field">
+                    <span class="visually-hidden">New category</span>
+                    <input id="category-input" type="text" maxlength="40" placeholder="Create new category" required />
+                  </label>
+                  <button class="secondary-button" type="submit">Add Category</button>
+                </form>
+                <div id="admin-category-list" class="admin-category-list"></div>
+              </section>
+
+              <section class="panel-card">
+                <div class="panel-header">
+                  <div>
+                    <p class="kicker">Product add</p>
+                    <h3 id="admin-form-title">Create product</h3>
+                  </div>
+                  <button id="new-product-button" class="secondary-button" type="button">New Product</button>
+                </div>
+
+                <form id="admin-product-form" class="admin-form">
+                  <div class="form-grid">
+                    <label class="field">
+                      <span>Product name</span>
+                      <input id="admin-name" name="name" maxlength="100" required />
+                    </label>
+                    <label class="field">
+                      <span>SKU</span>
+                      <input id="admin-sku" name="sku" maxlength="40" />
+                    </label>
+                    <label class="field">
+                      <span>Category</span>
+                      <select id="admin-category" name="category" required></select>
+                    </label>
+                    <label class="field">
+                      <span>Price (INR)</span>
+                      <input id="admin-price" name="price" type="number" min="0" step="0.01" required />
+                    </label>
+                    <label class="field">
+                      <span>Stock count</span>
+                      <input id="admin-count" name="count" type="number" min="0" step="1" required />
+                    </label>
+                    <label class="field">
+                      <span>Tagline</span>
+                      <input id="admin-tagline" name="tagline" maxlength="80" placeholder="Featured, New, Limited" />
+                    </label>
+                    <label class="field form-span">
+                      <span>Description</span>
+                      <textarea id="admin-description" name="description" rows="4" maxlength="320"></textarea>
+                    </label>
+                    <label class="field form-span">
+                      <span>Features text</span>
+                      <textarea
+                        id="admin-features"
+                        name="features"
+                        rows="4"
+                        placeholder="One feature per line"
+                      ></textarea>
+                    </label>
+                    <label class="field form-span">
+                      <span>Primary image URL</span>
+                      <input id="admin-image-one" name="imageOne" type="url" placeholder="https://example.com/product-one.jpg" />
+                    </label>
+                    <label class="field form-span">
+                      <span>Secondary image URL</span>
+                      <input id="admin-image-two" name="imageTwo" type="url" placeholder="https://example.com/product-two.jpg" />
+                    </label>
+                  </div>
+                  <p id="admin-form-message" class="helper-text"></p>
+                  <div class="form-actions">
+                    <button id="delete-product-button" class="danger-button" type="button">Delete Product</button>
+                    <button class="primary-button" type="submit">Save Product</button>
+                  </div>
+                </form>
+              </section>
+            </section>
+
+            <section class="panel-card">
+              <div class="panel-header">
+                <div>
+                  <p class="kicker">Product update</p>
+                  <h3>Edit existing items</h3>
+                </div>
+              </div>
+              <div class="toolbar-row">
+                <label class="field grow-field">
+                  <span class="visually-hidden">Search products to update</span>
+                  <input id="admin-product-search" type="search" placeholder="Search product by name, SKU, or category" />
+                </label>
+              </div>
+              <div id="admin-product-list" class="admin-product-list"></div>
+            </section>
+          </section>
+
+          <section id="admin-orders-panel" class="admin-section-panel hidden">
+            <section class="panel-card">
+              <div class="panel-header">
+                <div>
+                  <p class="kicker">Customer orders</p>
+                  <h3>Search, clear, and download statement</h3>
+                </div>
+                <button id="download-orders-pdf" class="secondary-button" type="button">Download All Orders PDF</button>
+              </div>
+              <div class="toolbar-row">
+                <label class="field grow-field">
+                  <span class="visually-hidden">Search order id</span>
+                  <input id="admin-order-search" type="search" placeholder="Search order id" />
+                </label>
+              </div>
+              <div id="admin-order-list" class="admin-product-list"></div>
+            </section>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script src="./config.js"></script>
+    <script src="./data-store.js"></script>
+    <script src="./admin.js"></script>
+  </body>
+</html>

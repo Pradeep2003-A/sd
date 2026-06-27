@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="StockFlow Storefront is a responsive ecommerce experience with category browsing, detailed product views, and separate admin access." />
+    <meta name="theme-color" content="#f3efe7" />
+    <title>StockFlow Storefront</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-page="storefront">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Entry animation overlay -->
+    <div id="entry-overlay" class="entry-overlay">
+      <div class="entry-logo">
+        <p class="entry-kicker">Auraline Living</p>
+        <h1 class="entry-title">StockFlow</h1>
+        <div class="entry-bar"></div>
+      </div>
+    </div>
+
+    <button id="admin-access-button" class="admin-access-button" type="button" aria-label="Admin access">Admin</button>
+
+    <div class="store-shell">
+      <header class="store-header">
+        <div class="brand-wrap">
+          <p class="kicker">Auraline Living</p>
+          <h1>StockFlow</h1>
+        </div>
+
+        <nav class="top-nav" aria-label="Main navigation">
+          <a href="#collections">Collections</a>
+          <a href="#catalog">Catalog</a>
+          <a href="#about-us">About Us</a>
+          <a href="#contact-us">Contact Us</a>
+          <a href="#why-us">Why us</a>
+        </nav>
+
+        <div class="header-tools">
+          <button id="cart-button" class="chip-button" type="button" aria-label="Open cart">Cart <span id="cart-count">0</span></button>
+          <label class="toggle-switch" aria-label="Toggle light/dark mode">
+            <input id="theme-toggle" class="checkbox" type="checkbox" />
+            <span class="slider"></span>
+            <span class="switch-label"></span>
+          </label>
+          <button class="mobile-nav-toggle" id="mobile-nav-toggle" type="button" aria-label="Open navigation">☰ Menu</button>
+        </div>
+      </header>
+
+      <div class="mobile-search-bar">
+        <input id="mobile-search-input" type="search" placeholder="Search products..." />
+        <select id="mobile-sort-select">
+          <option value="featured">Featured</option>
+          <option value="name">Name</option>
+          <option value="price-low">Price: Low</option>
+          <option value="price-high">Price: High</option>
+        </select>
+      </div>
+
+      <main id="main-content">
+        <section class="hero-section">
+          <div class="hero-copy">
+            <p class="kicker">Designed for desktop, refined for mobile</p>
+            <h2>Premium catalog experience with clean product detail views.</h2>
+            <p class="hero-text">Browse products by category, inspect feature highlights, and open each item in a full detailed view.</p>
+            <div class="hero-actions">
+              <a class="primary-button" href="#catalog">Shop Collection</a>
+              <button id="hero-view-button" class="secondary-button" type="button">View Featured Product</button>
+            </div>
+            <div class="hero-stats">
+              <article><span>Total Products</span><strong id="metric-products">0</strong></article>
+              <article><span>Categories</span><strong id="metric-categories">0</strong></article>
+              <article><span>Low Stock Alerts</span><strong id="metric-low">0</strong></article>
+            </div>
+          </div>
+          <div class="hero-card">
+            <div class="hero-media"><img id="hero-image" src="" alt="" /></div>
+            <div class="hero-card-body">
+              <div class="hero-card-top">
+                <span id="hero-category" class="soft-chip"></span>
+                <span id="hero-tagline" class="accent-chip"></span>
+              </div>
+              <h3 id="hero-name"></h3>
+              <p id="hero-description"></p>
+              <div class="hero-pricing">
+                <strong id="hero-price"></strong>
+                <span id="hero-stock" class="stock-label"></span>
+              </div>
+              <div class="hero-thumbs">
+                <button id="hero-thumb-0" class="thumb-button active" type="button" aria-label="Primary product image"></button>
+                <button id="hero-thumb-1" class="thumb-button" type="button" aria-label="Secondary product image"></button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="collections" class="strip-section">
+          <article>
+            <p class="kicker">Curated Selection</p>
+            <h3>Thoughtful category browsing</h3>
+          </article>
+          <article>
+            <p class="kicker">Detailed Product Pages</p>
+            <h3>Separate features, pricing, and stock</h3>
+          </article>
+          <article id="why-us">
+            <p class="kicker">Separate Admin Experience</p>
+            <h3>Customer view stays clean and non-editable</h3>
+          </article>
+        </section>
+
+        <section class="info-grid">
+          <article id="about-us" class="info-card">
+            <p class="kicker">About Us</p>
+            <h3>Auraline Living</h3>
+            <p>We curate refined everyday products with a clean digital buying experience, careful category sorting, and transparent product details for customers.</p>
+          </article>
+          <article id="contact-us" class="info-card">
+            <p class="kicker">Contact Us</p>
+            <h3>Speak with our team</h3>
+            <p>Email: hello@auralineliving.com</p>
+            <p>Phone: +91 90000 12345</p>
+            <p>Support hours: 9:00 AM to 7:00 PM</p>
+          </article>
+        </section>
+
+        <section class="catalog-toolbar" id="catalog">
+          <div>
+            <p class="kicker">Catalog</p>
+            <h3>Browse products by type</h3>
+          </div>
+          <div class="catalog-controls">
+            <label class="field">
+              <span class="visually-hidden">Search products</span>
+              <input id="search-input" type="search" placeholder="Search products, categories, or features" />
+            </label>
+            <label class="field">
+              <span class="visually-hidden">Sort products</span>
+              <select id="sort-select">
+                <option value="featured">Featured</option>
+                <option value="name">Name</option>
+                <option value="price-low">Price low to high</option>
+                <option value="price-high">Price high to low</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <section id="category-row" class="category-row" aria-label="Product categories"></section>
+        <section id="product-grid" class="product-grid" aria-live="polite"></section>
+      </main>
+    </div>
+
+    <!-- Product detail dialog -->
+    <dialog id="product-dialog" class="product-dialog">
+      <article class="product-detail-card">
+        <button id="close-product-dialog" class="close-button" type="button" aria-label="Close product view">✕</button>
+        <div class="detail-media">
+          <img id="detail-image" src="" alt="" />
+          <div class="detail-thumbs">
+            <button id="detail-thumb-0" class="thumb-button active" type="button" aria-label="Show first image"></button>
+            <button id="detail-thumb-1" class="thumb-button" type="button" aria-label="Show second image"></button>
+          </div>
+        </div>
+        <div class="detail-copy">
+          <div class="detail-top">
+            <span id="detail-category" class="soft-chip"></span>
+            <span id="detail-tagline" class="accent-chip"></span>
+          </div>
+          <h3 id="detail-name"></h3>
+          <p id="detail-description"></p>
+          <div class="detail-pricing">
+            <strong id="detail-price"></strong>
+            <span id="detail-stock" class="stock-label"></span>
+          </div>
+          <section class="detail-overview">
+            <article class="detail-panel">
+              <p class="kicker">Product details</p>
+              <div class="detail-meta">
+                <span id="detail-sku"></span>
+                <span id="detail-updated"></span>
+              </div>
+            </article>
+            <article class="detail-panel features-panel">
+              <p class="kicker">Features</p>
+              <ul id="detail-features" class="feature-list"></ul>
+            </article>
+          </section>
+          <div class="detail-actions">
+            <button id="detail-add-cart-button" class="primary-button" type="button">Add To Cart</button>
+          </div>
+        </div>
+      </article>
+    </dialog>
+
+    <!-- Cart dialog -->
+    <dialog id="cart-dialog" class="product-dialog">
+      <article class="cart-card">
+        <button id="close-cart-dialog" class="close-button" type="button" aria-label="Close cart">✕</button>
+        <div class="cart-layout">
+          <section>
+            <p class="kicker">Your Cart</p>
+            <h3>Saved products</h3>
+            <div id="cart-items" class="cart-items"></div>
+          </section>
+          <section class="checkout-panel">
+            <p class="kicker">Buy Now</p>
+            <h3>Confirm your order</h3>
+            <div id="checkout-summary" class="checkout-summary"></div>
+            <form id="checkout-form" class="stack-form">
+              <label class="field">
+                <span>Your Name</span>
+                <input id="checkout-name" type="text" placeholder="Full name" required />
+              </label>
+              <label class="field">
+                <span>Email ID</span>
+                <input id="checkout-email" type="email" required />
+              </label>
+              <label class="field">
+                <span>Mobile Number</span>
+                <input id="checkout-phone" type="tel" inputmode="numeric" required />
+              </label>
+              <button id="buy-now-button" class="primary-button" type="submit">Buy Now</button>
+            </form>
+          </section>
+        </div>
+      </article>
+    </dialog>
+
+    <!-- Confirm order dialog -->
+    <dialog id="confirm-dialog" class="product-dialog confirm-dialog">
+      <article class="confirm-card">
+        <div class="confirm-icon">🛒</div>
+        <h3>Confirm your order?</h3>
+        <p class="confirm-subtitle">Please review before placing</p>
+        <div id="confirm-summary-text" class="confirm-summary"></div>
+        <div class="confirm-address-section">
+          <p class="kicker">Delivery Address</p>
+          <div class="confirm-address-grid">
+            <label class="field full-span">
+              <span>Street / Flat / Area</span>
+              <input id="confirm-street" type="text" placeholder="e.g. 12, Anna Nagar, 3rd Street" required />
+            </label>
+            <label class="field">
+              <span>City</span>
+              <input id="confirm-city" type="text" placeholder="e.g. Chennai" required />
+            </label>
+            <label class="field">
+              <span>Pincode</span>
+              <input id="confirm-pincode" type="text" inputmode="numeric" maxlength="6" placeholder="600001" required />
+            </label>
+            <label class="field full-span">
+              <span>State</span>
+              <input id="confirm-state" type="text" value="Tamil Nadu" readonly style="opacity:0.7;cursor:not-allowed;" />
+            </label>
+          </div>
+        </div>
+        <div class="confirm-actions">
+          <button id="confirm-no-button" class="secondary-button" type="button">Go back</button>
+          <button id="confirm-yes-button" class="primary-button" type="button">Yes, Place Order</button>
+        </div>
+      </article>
+    </dialog>
+
+    <!-- Success dialog -->
+    <dialog id="success-dialog" class="product-dialog success-dialog">
+      <article class="success-card-full">
+        <div class="success-burst">
+          <div class="success-ring success-ring-1"></div>
+          <div class="success-ring success-ring-2"></div>
+          <div class="success-ring success-ring-3"></div>
+          <div class="success-checkmark">✓</div>
+        </div>
+        <h2 class="success-heading">Order Placed!</h2>
+        <p id="success-order-number" class="success-order-num"></p>
+        <p class="success-message">Your order is confirmed. A confirmation will be sent to your mobile number.</p>
+        <button id="close-success-dialog" class="primary-button success-close-btn" type="button">Continue Shopping</button>
+      </article>
+    </dialog>
+
+    <!-- Mobile nav popup -->
+    <div id="mobile-nav-popup" class="mobile-nav-popup" role="dialog" aria-modal="true" aria-label="Navigation menu">
+      <div class="mobile-nav-backdrop" id="mobile-nav-backdrop"></div>
+      <div class="mobile-nav-sheet">
+        <div class="mobile-nav-handle"></div>
+        <button class="mobile-nav-close" id="mobile-nav-close" aria-label="Close navigation">✕</button>
+        <p class="mobile-nav-brand">Auraline Living</p>
+        <a href="#collections" id="mnav-collections">Collections</a>
+        <a href="#catalog" id="mnav-catalog">Catalog</a>
+        <a href="#about-us" id="mnav-about">About Us</a>
+        <a href="#contact-us" id="mnav-contact">Contact Us</a>
+        <a href="#why-us" id="mnav-why">Why Us</a>
+      </div>
+    </div>
+
+    <!-- Mobile Info Panel (About Us / Contact Us / Why Us) -->
+    <div id="mobile-info-panel" class="mobile-info-panel" role="dialog" aria-modal="true" aria-label="Info panel">
+      <div class="mobile-info-backdrop" id="mobile-info-backdrop"></div>
+      <div class="mobile-info-sheet">
+        <div class="mobile-info-handle"></div>
+        <button class="mobile-info-close" id="mobile-info-close" aria-label="Close info panel">✕</button>
+        <div id="mobile-info-content" class="mobile-info-content"></div>
+      </div>
+    </div>
+
+    <script>
+      // Mobile nav popup
+      const mobileNavToggle = document.getElementById('mobile-nav-toggle');
+      const mobileNavPopup = document.getElementById('mobile-nav-popup');
+      const mobileNavClose = document.getElementById('mobile-nav-close');
+      const mobileNavBackdrop = document.getElementById('mobile-nav-backdrop');
+
+      function openMobileNav() { mobileNavPopup.classList.add('open'); document.body.style.overflow = 'hidden'; }
+      function closeMobileNav() { mobileNavPopup.classList.remove('open'); document.body.style.overflow = ''; }
+
+      mobileNavToggle?.addEventListener('click', openMobileNav);
+      mobileNavClose?.addEventListener('click', closeMobileNav);
+      mobileNavBackdrop?.addEventListener('click', closeMobileNav);
+      mobileNavPopup?.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMobileNav));
+    </script>
+    <script src="./config.js"></script>
+    <script src="./data-store.js"></script>
+    <script src="./storefront.js"></script>
+  </body>
+</html>
